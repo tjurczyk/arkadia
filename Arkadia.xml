@@ -12695,6 +12695,26 @@ scripts.misc.knowledge:stop_reading_library()</script>
 											<integer>1</integer>
 										</regexCodePropertyList>
 									</Trigger>
+									<Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+										<name>44</name>
+										<script>trigger_func_skrypty_ui_gags_color_color_moje_spece_gla_44()</script>
+										<triggerType>0</triggerType>
+										<conditonLineDelta>0</conditonLineDelta>
+										<mStayOpen>0</mStayOpen>
+										<mCommand></mCommand>
+										<packageName></packageName>
+										<mFgColor>#ff0000</mFgColor>
+										<mBgColor>#ffff00</mBgColor>
+										<mSoundFile></mSoundFile>
+										<colorTriggerFgColor>#000000</colorTriggerFgColor>
+										<colorTriggerBgColor>#000000</colorTriggerBgColor>
+										<regexCodeList>
+											<string>^[ &gt;]*Eleganckim wypadem omijasz obrone (.*) i wyprowadzonym z poteznego zamachu ciosem .* doglebnie ranisz (go|ja|je) .*\.$</string>
+										</regexCodeList>
+										<regexCodePropertyList>
+											<integer>1</integer>
+										</regexCodePropertyList>
+									</Trigger>
 								</TriggerGroup>
 								<TriggerGroup isActive="yes" isFolder="yes" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
 									<name>noz</name>
@@ -13415,10 +13435,32 @@ scripts.misc.knowledge:stop_reading_library()</script>
 										<string>^(?'attacker'\w+(?: \w+){0,4}?) (?'damage'ledwo muska|lekko rani|bardzo ciezko rani|powaznie rani|rani|masakruje|smiertelnie rani) (?'target'cie) (?'weapon'.+?), trafiajac cie w (?'where'.*)\.$</string>
 										<string>^(?'attacker'\w+(?: \w+){0,4}?) (?'damage'ledwo muska|lekko rani|bardzo ciezko rani|powaznie rani|rani|masakruje|smiertelnie rani) (?'target_weapon'.+?), trafiajac (?:go|ja|je) w (?'where'.*)\.$</string>
 										<string>^(\S+(?:\s+\S+){0,3})\s+nie\s+udaje\s+sie\s+trafic\s+(\S+(?:\s+\S+){0,3})\s+((?:lewym|lewa|prawym|prawa)\s+\S+|\S+(?:\s+\S+){0,3})\.$</string>
+										<string>^.+ tna powietrze tuz przy twojej glowie\.$</string>
 									</regexCodeList>
 									<regexCodePropertyList>
 										<integer>1</integer>
 										<integer>1</integer>
+										<integer>1</integer>
+										<integer>1</integer>
+									</regexCodePropertyList>
+								</Trigger>
+								<Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+									<name>mutanty</name>
+									<script>trigger_func_skrypty_ui_gags_innych_ciosy_mutanty()</script>
+									<triggerType>0</triggerType>
+									<conditonLineDelta>0</conditonLineDelta>
+									<mStayOpen>0</mStayOpen>
+									<mCommand></mCommand>
+									<packageName></packageName>
+									<mFgColor>#ff0000</mFgColor>
+									<mBgColor>#ffff00</mBgColor>
+									<mSoundFile></mSoundFile>
+									<colorTriggerFgColor>#000000</colorTriggerFgColor>
+									<colorTriggerBgColor>#000000</colorTriggerBgColor>
+									<regexCodeList>
+										<string>^(?'attacker'.+? mutant) .+?, (?'damage'(?:(?:nieznacznie tylko|ledwo|ledwie|lekko|powierzchownie|powaznie|bardzo ciezko|ciezko) )?(?:muskajac|raniac)|masakrujac) (?'target'.+?) w (?'where'.+)\.$</string>
+									</regexCodeList>
+									<regexCodePropertyList>
 										<integer>1</integer>
 									</regexCodePropertyList>
 								</Trigger>
@@ -16823,8 +16865,12 @@ scripts.misc.knowledge:stop_reading_library()</script>
 										<string>ale tobie w pore udaje sie uskoczyc przed rozpedzona bronia.</string>
 										<string>jednak udaje ci sie uniknac tego ciosu.</string>
 										<string>zrecznie unikasz ciosu.</string>
+										<string>lecz w pore udaje ci sie uskoczyc, unikajac ran.</string>
+										<string>w ostatniej chwili udaje ci sie uniknac tego zdradzieckiego ciosu.</string>
 									</regexCodeList>
 									<regexCodePropertyList>
+										<integer>0</integer>
+										<integer>0</integer>
 										<integer>0</integer>
 										<integer>0</integer>
 										<integer>0</integer>
@@ -16851,6 +16897,7 @@ scripts.misc.knowledge:stop_reading_library()</script>
 										<string>nieumiejetnie probujac trafic cie.</string>
 										<string>przecina powietrze tuz przed twoja glowa.</string>
 										<string>na ciebie, lecz udaje ci sie uniknac</string>
+										<string>nieumiejetnie probujac trafic cie .+\.$</string>
 									</regexCodeList>
 									<regexCodePropertyList>
 										<integer>0</integer>
@@ -16858,6 +16905,7 @@ scripts.misc.knowledge:stop_reading_library()</script>
 										<integer>0</integer>
 										<integer>0</integer>
 										<integer>0</integer>
+										<integer>1</integer>
 									</regexCodePropertyList>
 								</Trigger>
 							</TriggerGroup>
@@ -16972,6 +17020,8 @@ scripts.misc.knowledge:stop_reading_library()</script>
 										<string>lecz tobie w ostatniej chwili udaje sie odruchowo zaslonic</string>
 										<string>W pore zakleszczasz cios</string>
 										<string>ty jednak bez trudu parujesz cios</string>
+										<string>lecz szybko kontrujesz atak ciosem </string>
+										<string>^[ &gt;]*Ustawiasz sie bokiem wobec .+ i gdy (?:ten|ta|to) odbija sie od ziemi zamaszystym uderzeniem .+ odrzucasz (?:go|ja|je) dobre kilka stop na bok\.$</string>
 									</regexCodeList>
 									<regexCodePropertyList>
 										<integer>1</integer>
@@ -16980,6 +17030,8 @@ scripts.misc.knowledge:stop_reading_library()</script>
 										<integer>0</integer>
 										<integer>2</integer>
 										<integer>0</integer>
+										<integer>0</integer>
+										<integer>1</integer>
 									</regexCodePropertyList>
 								</Trigger>
 								<Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
@@ -17004,6 +17056,7 @@ scripts.misc.knowledge:stop_reading_library()</script>
 										<string>lecz zatrzymuja sie one na (?:twym|twych|twej)</string>
 										<string>wyrzuca w przod swoja zwierzeca glowe, lecz caly impet zatrzymuje sie na</string>
 										<string>nie czyniac ci zadnej szkody.</string>
+										<string>na ciebie .*, lecz caly impet zatrzymuje sie na .+\.$</string>
 									</regexCodeList>
 									<regexCodePropertyList>
 										<integer>1</integer>
@@ -17014,6 +17067,7 @@ scripts.misc.knowledge:stop_reading_library()</script>
 										<integer>1</integer>
 										<integer>0</integer>
 										<integer>0</integer>
+										<integer>1</integer>
 									</regexCodePropertyList>
 								</Trigger>
 								<Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
@@ -17037,7 +17091,9 @@ scripts.misc.knowledge:stop_reading_library()</script>
 										<string>Szkarlatne luski dzwiecza cicho, gdy oslaniasz sie swoja rogata tarcza przed uderzeniem</string>
 										<string>w ciebie, lecz widmowe pedy wyrastajace nagle z okraglego migotliwego puklerza zatrzymuja ten cios.</string>
 										<string>jednak udaje ci sie (?:sparowac ten cios|zablokowac ten atak)</string>
-										<string>lecz ty odpychasz (?:go|ja) .+? tarcza\.$</string>
+										<string>lecz ty odpychasz (?:go|ja) .+? (?:tarcza|puklerzem)\.$</string>
+										<string>, lecz w pore oslaniasz sie .+\.$</string>
+										<string>szykuje sie do skoku na ciebie\. Walisz (?:go|ja|je) wiec momentalnie platem </string>
 									</regexCodeList>
 									<regexCodePropertyList>
 										<integer>1</integer>
@@ -17046,6 +17102,8 @@ scripts.misc.knowledge:stop_reading_library()</script>
 										<integer>0</integer>
 										<integer>2</integer>
 										<integer>0</integer>
+										<integer>1</integer>
+										<integer>1</integer>
 										<integer>1</integer>
 										<integer>1</integer>
 									</regexCodePropertyList>
@@ -17199,7 +17257,7 @@ scripts.misc.knowledge:stop_reading_library()</script>
 										<string>w (?!ciebie).+?, lecz widmowe pedy wyrastajace nagle z okraglego migotliwego puklerza zatrzymuja ten cios\.$</string>
 										<string>naciera na (?!ciebie).+?, lecz jego .+? z hukiem trafia w</string>
 										<string>nadstawia .+?, zbijajac uderzenie</string>
-										<string>lecz (?:ten|ta) odpycha (?:go|ja) .+? tarcza\.$</string>
+										<string>lecz (?:ten|ta) odpycha (?:go|ja) .+? (?:tarcza|puklerzem)\.$</string>
 									</regexCodeList>
 									<regexCodePropertyList>
 										<integer>1</integer>
@@ -19492,6 +19550,7 @@ trigger_func_skrypty_ui_misc_ptakopodobny_inkantuje()</script>
 									<string>Zaciskasz dlon na misternym snieznobialym harpunie i przez chwile czujesz, jak bron wibruje od zgromadzonej w niej mocy.</string>
 									<string>Zaciskasz dlonie na rekojesci lodowatej dlugiej maczugi.</string>
 									<string>Zaciskasz dlon na srebrzystym wulkanicznym kindzale i przez chwile czujesz, jak bron wibruje od zgromadzonej w niej mocy.</string>
+									<string>Zaciskasz dlon na starozytnym koscianym berle i przez chwile czujesz, jak zamknieta w szponiastej glowicy kula wibruje od zgromadzonej w niej mocy.</string>
 								</regexCodeList>
 								<regexCodePropertyList>
 									<integer>3</integer>
@@ -19500,6 +19559,7 @@ trigger_func_skrypty_ui_misc_ptakopodobny_inkantuje()</script>
 									<integer>3</integer>
 									<integer>2</integer>
 									<integer>2</integer>
+									<integer>3</integer>
 								</regexCodePropertyList>
 							</Trigger>
 						</TriggerGroup>

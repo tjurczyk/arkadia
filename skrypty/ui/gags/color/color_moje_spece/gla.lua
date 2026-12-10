@@ -170,3 +170,6 @@ function trigger_func_skrypty_ui_gags_color_color_moje_spece_gla_43()
     scripts.gags:gag_own_spec(7, 7)
 end
 
+function trigger_func_skrypty_ui_gags_color_color_moje_spece_gla_44()
+    scripts.gags:gag_own_spec(6, 7)
+end

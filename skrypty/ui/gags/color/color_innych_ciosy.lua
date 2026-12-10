@@ -34,3 +34,15 @@ function trigger_func_skrypty_ui_gags_innych_ciosy_pajeczaki(value)
     local target = line:match(" cie ") and "innych_ciosy_we_mnie" or "innych_ciosy"
     scripts.gags:gag(value, 6, target)
 end
+
+function trigger_func_skrypty_ui_gags_innych_ciosy_mutanty()
+    local damage = matches["damage"]
+    local value = 3
+        if damage:find("masakrujac") then value = 6
+    elseif damage:find("bardzo ciezko") or damage:find("ciezko") then value = 5
+    elseif damage:find("powaznie") then value = 4
+    elseif damage:find("lekko") or damage:find("powierzchownie") then value = 2
+    elseif damage:find("muskajac") then value = 1 end
+    local target = matches["target"] == "cie" and "innych_ciosy_we_mnie" or "innych_ciosy"
+    scripts.gags:gag(value, 6, target)
+end

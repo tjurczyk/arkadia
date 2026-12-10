@@ -19775,8 +19775,9 @@ trigger_func_skrypty_ui_misc_ptakopodobny_inkantuje()</script>
 							<regexCodeList>
 								<string>^[ &gt;]*Powoli opuszczasz .*, raz jeszcze, dla pewnosci, ogarniajac wzrokiem cala okolice\.</string>
 								<string>Przechodzi cie nagly dreszcz, gdy opuszczasz srebrzysta kose bojowa.</string>
-								<string>^[ &gt;]*Opuszczasz (.*)\.$</string>
+								<string>^[ &gt;]*Opuszczasz (?!obszar )(.*)\.$</string>
 								<string>Wprawnym ruchem przewieszasz</string>
+								<string>^[ &gt;]*Chowasz (?!sie ).+ do (?:[a-z]+ )*(?:pochw|temblak|uprz[ae]z)[a-z]*(?: [a-z]+)*\.$</string>
 								<string>^(?!.*przez)(.+?) peka!$</string>
 								<string>Rozgladajac sie uwaznie, opuszczasz cicho</string>
 								<string>Niechetnie opuszczasz swoj zlowrogi orez.</string>
@@ -19797,6 +19798,7 @@ trigger_func_skrypty_ui_misc_ptakopodobny_inkantuje()</script>
 								<integer>3</integer>
 								<integer>1</integer>
 								<integer>2</integer>
+								<integer>1</integer>
 								<integer>1</integer>
 								<integer>0</integer>
 								<integer>2</integer>

@@ -257,7 +257,7 @@ local NUMERAL_DECL = {
                           nmos={"szesc",          "szesciu",       "szesciu",       "szesc",         "szesc",          "szescioma",       "szesciu"}},
     ["siedem"]         = {mos={"siedmiu",        "siedmiu",       "siedmiu",       "siedmiu",       "siedem",         "siedmioma",       "siedmiu"},
                           nmos={"siedem",         "siedmiu",       "siedmiu",       "siedem",        "siedem",         "siedmioma",       "siedmiu"}},
-    ["osiem"]          = {mos={"osmiu",          "osmiu",         "osmiu",         "osmiu",         "osiem",          "ośmioma",         "osmiu"},
+    ["osiem"]          = {mos={"osmiu",          "osmiu",         "osmiu",         "osmiu",         "osiem",          "osmioma",         "osmiu"},
                           nmos={"osiem",          "osmiu",         "osmiu",         "osiem",         "osiem",          "osmioma",         "osmiu"}},
     ["dziewiec"]       = {mos={"dziewieciu",     "dziewieciu",    "dziewieciu",    "dziewieciu",    "dziewiec",       "dziewiecioma",    "dziewieciu"},
                           nmos={"dziewiec",        "dziewieciu",    "dziewieciu",    "dziewiec",      "dziewiec",       "dziewiecioma",    "dziewieciu"}},
@@ -279,7 +279,7 @@ local NUMERAL_DECL = {
                           nmos={"siedemnascie",    "siedemnastu",   "siedemnastu",   "siedemnascie",  "siedemnascie",   "siedemnastoma",   "siedemnastu"}},
     ["osiemnascie"]    = {mos={"osiemnastu",     "osiemnastu",    "osiemnastu",    "osiemnastu",    "osiemnascie",    "osiemnastoma",    "osiemnastu"},
                           nmos={"osiemnascie",     "osiemnastu",    "osiemnastu",    "osiemnascie",   "osiemnascie",    "osiemnastoma",    "osiemnastu"}},
-    ["dziewietnascie"] = {mos={"dziewietnascie", "dziewietnastu", "dziewietnastu", "dziewietnastu", "dziewietnascie", "dziewietnastoma", "dziewietnastu"},
+    ["dziewietnascie"] = {mos={"dziewietnastu",  "dziewietnastu", "dziewietnastu", "dziewietnastu", "dziewietnascie", "dziewietnastoma", "dziewietnastu"},
                           nmos={"dziewietnascie",  "dziewietnastu", "dziewietnastu", "dziewietnascie","dziewietnascie", "dziewietnastoma", "dziewietnastu"}},
     ["dwadziescia"]    = {mos={"dwudziestu",     "dwudziestu",    "dwudziestu",    "dwudziestu",    "dwadziescia",    "dwudziestoma",    "dwudziestu"},
                           nmos={"dwadziescia",     "dwudziestu",    "dwudziestu",    "dwadziescia",   "dwadziescia",    "dwudziestoma",    "dwudziestu"}},
@@ -348,6 +348,11 @@ function Liczebnik.from_form(word)
     local base = NUMERAL_FORMS[word]
     if not base then return nil end
     return Liczebnik:new(base)
+end
+
+-- "1 perla" zostaje w l.poj., kazdy inny liczebnik wymusza l.mn.
+function Liczebnik:is_plural()
+    return tonumber(self.base_form) ~= 1
 end
 
 -- "piec czarnych perel": od 5 w gore liczebnik w mianowniku/bierniku
@@ -615,7 +620,9 @@ function PhraseParser:parse(phrase, case, number_hint)
 
     local noun_entry = self.dictionary:find_noun(main_words[noun_idx]:lower(), inner_case)
     result.noun = noun_entry.noun
-    if result.numeral then is_plural = true end
+    if result.numeral then
+        is_plural = result.numeral:is_plural() or result.noun:is_plurale_tantum()
+    end
     if number_hint ~= nil then is_plural = number_hint end
     result.is_plural = is_plural
 
@@ -827,13 +834,13 @@ function Grammar:detect_gender_from_forms(forms, is_plural)
         words[c] = PhraseParser:tokenize(forms[c])
 	end
 
-    -- liczebnik: fraza w l.mn.; czesc liczebnikow sama zdradza rodzaj
+    -- liczebnik (poza "1"): fraza w l.mn.; czesc liczebnikow sama zdradza rodzaj
     local start = 1
     local numeral = nil
     local num_word = (words[Grammar.MIA][1] or ""):lower()
     if Liczebnik.is_numeral(num_word) then
         numeral = Liczebnik.from_form(num_word)
-        is_plural = true
+        is_plural = is_plural or numeral:is_plural()
         start = 2
         if num_word == "dwie" then return Grammar.ZENSKI end
         if num_word:match("j$") or num_word:match("u$") then return Grammar.MESKI_OS end -- dwaj, trzej, pieciu
@@ -1029,7 +1036,7 @@ function PhraseParser:check_forms(forms)
         local noun_forms = self:noun_forms_from(forms, noun_end, numeral)
 
         local suggestion
-        if numeral then
+        if numeral and numeral:is_plural() then
             -- fraza z liczebnikiem daje tylko l.mn.; l.poj. bierzemy z pasujacego
             -- wpisu bez l.mn. (np. "turmalin" dla "turmaliny"), inaczej do uzupelnienia
             local gender_out = Grammar:detect_gender_from_forms(forms, true)

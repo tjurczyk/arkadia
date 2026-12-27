@@ -272,6 +272,13 @@ Liczebnik.__index = Liczebnik
 -- BIE_mos  = osobowy (jak dopelniacz)
 -- BIE_nmos = nieosobowy (jak mianownik)
 local NUMERAL_DECL = {
+    -- jedyny liczebnik w l.poj., dlatego ma osobny rodzaj nijaki
+    ["jeden"] = {
+        mos  = {"jeden",  "jednego", "jednemu", "jednego", "jeden", "jednym", "jednym"},
+        zen  = {"jedna",  "jednej",  "jednej",  "jedna",   "jedna", "jedna",  "jednej"},
+        nij  = {"jedno",  "jednego", "jednemu", "jedno",   "jedno", "jednym", "jednym"},
+        nmos = {"jeden",  "jednego", "jednemu", "jednego", "jeden", "jednym", "jednym"},
+    },
     ["dwa"] = {
         mos  = {"dwaj",   "dwoch", "dwom", "dwoch",   "dwa",    "dwoma",    "dwoch"},
         zen  = {"dwie",   "dwoch", "dwom", "dwie",    "dwie",   "dwoma",    "dwoch"},
@@ -351,6 +358,7 @@ local NUMERAL_COL = {
 local function numeral_gender_key(gender)
     if gender == Grammar.MESKI_OS                            then return "mos" end
     if gender == Grammar.ZENSKI                              then return "zen" end
+    if gender == Grammar.NIJAKI_OS or gender == Grammar.NIJAKI_NOS then return "nij" end
     return "nmos"
 end
 
@@ -368,7 +376,10 @@ function Liczebnik:decline(case, gender)
     local gkey  = numeral_gender_key(gender)
     local forms = decl[gkey] or decl.nmos
     if case == Grammar.BIE then
-        return is_osobowy(gender) and forms[4] or forms[5]
+        -- w l.poj. takze zwierzeta maja biernik jak dopelniacz ("jednego konia")
+        local like_genitive = is_osobowy(gender)
+            or (gender == Grammar.MESKI_NOS_ZYW and not self:is_plural())
+        return like_genitive and forms[4] or forms[5]
     end
     local col = NUMERAL_COL[case]
     return col and forms[col] or self.base_form
@@ -385,9 +396,9 @@ function Liczebnik.from_form(word)
     return Liczebnik:new(base)
 end
 
--- "1 perla" zostaje w l.poj., kazdy inny liczebnik wymusza l.mn.
+-- "1 perla" i "jeden miecz" zostaja w l.poj., kazdy inny liczebnik wymusza l.mn.
 function Liczebnik:is_plural()
-    return tonumber(self.base_form) ~= 1
+    return self.base_form ~= "jeden" and tonumber(self.base_form) ~= 1
 end
 
 -- "piec czarnych perel": od 5 w gore liczebnik w mianowniku/bierniku
@@ -395,7 +406,7 @@ end
 function Liczebnik:governs_genitive(case)
     if case ~= Grammar.MIA and case ~= Grammar.BIE then return false end
     local b = self.base_form
-    if b == "dwa" or b == "trzy" or b == "cztery" then return false end
+    if b == "jeden" or b == "dwa" or b == "trzy" or b == "cztery" then return false end
     local n = tonumber(b)
     if n then
         local last, last2 = n % 10, n % 100
@@ -852,7 +863,7 @@ function Grammar:detect_gender_from_forms(forms, is_plural)
         words[c] = PhraseParser:tokenize(forms[c])
 	end
 
-    -- liczebnik (poza "1"): fraza w l.mn.; czesc liczebnikow sama zdradza rodzaj
+    -- liczebnik (poza "1" i "jeden"): fraza w l.mn.; czesc liczebnikow sama zdradza rodzaj
     local start = 1
     local numeral = nil
     local num_word = (words[Grammar.MIA][1] or ""):lower()

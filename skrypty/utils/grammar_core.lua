@@ -375,6 +375,8 @@ end
 -- =====================================================
 
 Dictionary = Dictionary or {
+    data_url = "https://raw.githubusercontent.com/tjurczyk/arkadia-data/master/grammar_data.json",
+    data_file_path = getMudletHomeDir() .. "/grammar_data.json",
     nouns = {},  -- Base nouns (Rzeczownik objects)
     compounds = {},  -- Auto-generated compound nouns
     adjectives = {},  -- Irregular adjectives
@@ -445,22 +447,16 @@ function Dictionary:guess_singular(plural_forms)
     return best
 end
 
+-- brak pliku nie jest bledem: przy pierwszym uruchomieniu pobierze go data_downloader
 function Dictionary:load_from_file()
-    local filename = getMudletHomeDir() .. "/dict.json"
-    local file = io.open(filename, "r")
-    if not file then
-        scripts:print_log("Nie można otworzyć pliku do odczytu: " .. filename)
+    return self:load_data(scripts.utils:read_json(self.data_file_path))
+end
+
+function Dictionary:load_data(data)
+    if type(data) ~= "table" then
         return false
     end
 
-    local content = file:read("*all")
-    file:close()
-
-    local data = yajl.to_value(content)
-    if not data then
-        scripts:print_log("Nieprawidłowy format JSON w pliku.")
-        return false
-    end
     self.nouns = {}
     self.cache.noun_lookups = {}
 
@@ -897,7 +893,7 @@ function PhraseParser:merge_plural(plural, existing)
     return out
 end
 
--- wpis do dict.json: [[l.poj.],[l.mn.],rodzaj] / [[l.poj.],rodzaj] / [[],[l.mn.],rodzaj]
+-- wpis do grammar_data.json: [[l.poj.],[l.mn.],rodzaj] / [[l.poj.],rodzaj] / [[],[l.mn.],rodzaj]
 function PhraseParser:format_entry(singular, plural, gender)
     local function list(t)
         local q = {}

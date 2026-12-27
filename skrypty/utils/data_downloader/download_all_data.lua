@@ -22,6 +22,9 @@ function scripts.utils:process_download_all_data()
     scripts.utils.data_downloader:start_file_downloader(misc.knowledge.data_url, misc.knowledge.data_file_path,
         knowledge_data_downloaded, "json")
     coroutine.yield()
+    scripts.utils.data_downloader:start_file_downloader(Dictionary.data_url, Dictionary.data_file_path,
+        grammar_data_downloaded, "json")
+    coroutine.yield()
     scripts.utils.download_all_data_coroutine_id = nil
 end
 
@@ -50,6 +53,12 @@ end
 
 function knowledge_data_downloaded(resume_coroutine_id, decoded_data)
     misc.knowledge.raw_data = decoded_data
+    coroutine.resume(resume_coroutine_id)
+    coroutine.resume(scripts.utils.download_all_data_coroutine_id)
+end
+
+function grammar_data_downloaded(resume_coroutine_id, decoded_data)
+    Dictionary:load_data(decoded_data)
     coroutine.resume(resume_coroutine_id)
     coroutine.resume(scripts.utils.download_all_data_coroutine_id)
 end

@@ -1,6 +1,6 @@
 scripts.character.options = scripts.character.options or {values = {}}
 
-local command = "char.options {\"%s\" : %s}"
+local options_command = "char.options {\"%s\" : %s}"
 
 function scripts.character.options:init()
     self.handler = scripts.event_register:force_register_event_handler(
@@ -14,9 +14,9 @@ end
 
 function scripts.character.options:set_temporary(option, value)
     local original_value = scripts.character.options.values[option]
-    sendGMCP(string.format(command, option, value))
+    sendGMCP(string.format(options_command, option, value))
     return function()
-        sendGMCP(string.format(command, option, original_value))
+        sendGMCP(string.format(options_command, option, original_value))
     end
 end
 

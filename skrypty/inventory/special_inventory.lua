@@ -70,17 +70,17 @@ function scripts.inv:get_magics_to_put_down(container)
     end
 
     if table.size(self.magic_items_in_inventory.items) > 0 then
-        local command = ""
+        local cmd = ""
         for k, item in pairs(self.magic_items_in_inventory.items) do
             if self.get_magics_to_put_down_exempts[item] ~= nil then
                 item = self.get_magics_to_put_down_exempts[item]
             end
             if item then
-                command = command .. "wloz " .. item .. " do ".. chosen_container .. ";"
+                cmd = cmd .. "wloz " .. item .. " do ".. chosen_container .. ";"
             end
         end
-        if command ~= "" then
-            scripts.utils.bind_functional(command, false, true)
+        if cmd ~= "" then
+            scripts.utils.bind_functional(cmd, false, true)
         end
     end
     self.magic_items_in_inventory = nil

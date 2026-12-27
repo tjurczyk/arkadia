@@ -1100,30 +1100,6 @@ function PhraseParser:check_forms(forms)
         end
     end
 
- 	if is_definitely_plural then
-		if odmiana:is_plurale_tantum() then
-			is_definitely_plural = false
-		end
-	end
-
-	if is_definitely_plural then
-		local noun_forms = {}
-		for c = Grammar.MIA, Grammar.MIE do
-			local case_words = self:tokenize(forms[c])
-			case_words, _ = self:extract_post_phrase(case_words)
-			table.insert(noun_forms, '"' .. (case_words[#case_words] or "") .. '"')
-		end
-		local suggestion = "[[],["  .. table.concat(noun_forms, ",") .. "]," .. entry.noun.gender .. "],"
-		table.insert(differences, {
-			case_name  = "PLURALE_TANTUM",
-			expected   = "wpis jako plural [[],forms,gender]",
-			got        = "wpis jako singular [forms,gender]",
-			suggestion = suggestion
-		})
-		return differences
-	end
-	
-
     if estimated_gender and estimated_gender ~= odmiana.gender then
         table.insert(differences, {
             case_name = "RODZAJ",
@@ -1164,9 +1140,6 @@ local function print_diffs(idx, mia, diffs)
         scripts:print_log("  Sugerowany wpis: " .. (diffs[1].suggestion or "?"))
     elseif first == "BRAK L.MN." then
         scripts:print_log(string.format("%s BRAK L.MN. W SLOWNIKU: \"%s\"", prefix, mia))
-        scripts:print_log("  Sugerowany wpis: " .. (diffs[1].suggestion or "?"))
-    elseif first == "PLURALE_TANTUM" then
-        scripts:print_log(string.format("%s PLURALE TANTUM: \"%s\"", prefix, mia))
         scripts:print_log("  Sugerowany wpis: " .. (diffs[1].suggestion or "?"))
     else
         scripts:print_log(string.format("%s ROZNICE dla: \"%s\"", prefix, mia))
@@ -1221,7 +1194,6 @@ function Grammar.run_dict_test(filename)
     local passed   = 0
     local failed   = 0
     local missing  = 0
-    local plurale  = 0
     local skipped  = 0
 
     for idx, entry in ipairs(data) do
@@ -1248,10 +1220,6 @@ function Grammar.run_dict_test(filename)
                 else
                     local first = diffs[1].case_name
                     if first == "BRAK W SLOWNIKU" or first == "BRAK L.MN." then missing = missing + 1
-                    elseif first == "BRAK L.MN." then
-        scripts:print_log(string.format("%s BRAK L.MN. W SLOWNIKU: \"%s\"", prefix, mia))
-        scripts:print_log("  Sugerowany wpis: " .. (diffs[1].suggestion or "?"))
-    elseif first == "PLURALE_TANTUM" then plurale = plurale + 1
                     else failed = failed + 1 end
                     print_diffs(idx, mia, diffs)
                 end
@@ -1260,12 +1228,8 @@ function Grammar.run_dict_test(filename)
     end
 
     scripts:print_log(string.format(
-        "[TEST] Wynik: %d/%d OK | %d roznic | %d brakujacych w slowniku | %d plurale tantum | %d pominieto (imiona)",
-        passed, total, failed, missing, plurale, skipped))
-end
-
-function Dictionary:okno()
-	reload_single_script("mcuderz.grammar_window")
+        "[TEST] Wynik: %d/%d OK | %d roznic | %d brakujacych w slowniku | %d pominieto (imiona)",
+        passed, total, failed, missing, skipped))
 end
 
 Dictionary:load_from_file()

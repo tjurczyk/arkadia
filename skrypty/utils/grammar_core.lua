@@ -1,4 +1,58 @@
-Rzeczownik = Rzeczownik or {}
+-- =====================================================
+-- GRAMMAR CONSTANTS AND UTILITIES
+-- =====================================================
+
+-- Wszystko jest dostepne przez scripts.grammar, bez globali:
+-- stale jako scripts.grammar.MIA, klasy jako scripts.grammar.PhraseParser itd.
+scripts.grammar = scripts.grammar or {
+    CASES = {"mianownik", "dopelniacz", "celownik", "biernik", "narzednik", "miejscownik"},
+    GENDERS = {"meski_osobowy", "meski_nieosobowy_zywotny", "meski_nieosobowy_niezywotny",
+               "zenski", "nijaki_osobowy", "nijaki_nieosobowy","niemeskoosobowy"},
+
+    -- Constants
+    MIA = 1, DOP = 2, CEL = 3, BIE = 4, NAR = 5, MIE = 6,
+    MESKI_OS = 1, MESKI_NOS_ZYW = 2, MESKI_NOS_NZYW = 3,
+    ZENSKI = 4, NIJAKI_OS = 5, NIJAKI_NOS = 6, MESKI_NOS = 7,
+
+    -- Common prepositions that start post-noun phrases
+    PREPOSITIONS = {["z"] = true, ["ze"] = true, ["w"] = true, ["na"] = true, ["o"] = true, ["do"] = true, ["od"] = true, ["dla"] = true, ["bez"] = true, 
+                   ["przez"] = true, ["nad"] = true, ["pod"] = true, ["przy"] = true, ["za"] = true, ["we"] = true}
+}
+
+local Grammar = scripts.grammar
+
+Grammar.Rzeczownik = Grammar.Rzeczownik or {}
+Grammar.Przymiotnik = Grammar.Przymiotnik or {}
+Grammar.Liczebnik = Grammar.Liczebnik or {}
+Grammar.Phrase = Grammar.Phrase or {}
+Grammar.AdjectiveRules = Grammar.AdjectiveRules or {}
+Grammar.Dictionary = Grammar.Dictionary or {
+    data_url = "https://raw.githubusercontent.com/tjurczyk/arkadia-data/master/grammar_data.json",
+    data_file_path = getMudletHomeDir() .. "/grammar_data.json",
+    nouns = {},  -- Base nouns (Rzeczownik objects)
+    compounds = {},  -- Auto-generated compound nouns
+    adjectives = {},  -- Irregular adjectives
+    cache = {
+        noun_lookups = {},
+        adjective_forms = {}
+    }
+}
+Grammar.PhraseParser = Grammar.PhraseParser or {
+    dictionary = Grammar.Dictionary
+}
+
+local Rzeczownik = Grammar.Rzeczownik
+local Przymiotnik = Grammar.Przymiotnik
+local AdjectiveRules = Grammar.AdjectiveRules
+local Liczebnik = Grammar.Liczebnik
+local Dictionary = Grammar.Dictionary
+local Phrase = Grammar.Phrase
+local PhraseParser = Grammar.PhraseParser
+
+-- =====================================================
+-- RZECZOWNIK (NOUN) CLASS
+-- =====================================================
+
 Rzeczownik.__index = Rzeczownik
 
 function Rzeczownik:new(gender, singular_forms, plural_forms)
@@ -51,7 +105,6 @@ end
 -- PRZYMIOTNIK (ADJECTIVE) CLASS
 -- =====================================================
 
-Przymiotnik = Przymiotnik or {}
 Przymiotnik.__index = Przymiotnik
 
 function Przymiotnik:new(base_form)
@@ -88,30 +141,8 @@ function Przymiotnik:detect_gender_from_form(form)
 end
 
 -- =====================================================
--- GRAMMAR CONSTANTS AND UTILITIES
--- =====================================================
-
-Grammar = Grammar or {
-    CASES = {"mianownik", "dopelniacz", "celownik", "biernik", "narzednik", "miejscownik"},
-    GENDERS = {"meski_osobowy", "meski_nieosobowy_zywotny", "meski_nieosobowy_niezywotny",
-               "zenski", "nijaki_osobowy", "nijaki_nieosobowy","niemeskoosobowy"},
-
-    -- Constants
-    MIA = 1, DOP = 2, CEL = 3, BIE = 4, NAR = 5, MIE = 6,
-    MESKI_OS = 1, MESKI_NOS_ZYW = 2, MESKI_NOS_NZYW = 3,
-    ZENSKI = 4, NIJAKI_OS = 5, NIJAKI_NOS = 6, MESKI_NOS = 7,
-
-    -- Common prepositions that start post-noun phrases
-    PREPOSITIONS = {["z"] = true, ["ze"] = true, ["w"] = true, ["na"] = true, ["o"] = true, ["do"] = true, ["od"] = true, ["dla"] = true, ["bez"] = true, 
-                   ["przez"] = true, ["nad"] = true, ["pod"] = true, ["przy"] = true, ["za"] = true, ["we"] = true}
-}
-
--- =====================================================
 -- ADJECTIVE DECLENSION RULES ENGINE
 -- =====================================================
-
-AdjectiveRules = AdjectiveRules or {
-}
 
 function AdjectiveRules:get_rules(adjective)
     local last_chars = adjective:sub(-2)
@@ -230,7 +261,6 @@ end
 -- LICZEBNIK (NUMERAL) CLASS
 -- =====================================================
 
-Liczebnik = Liczebnik or {}
 Liczebnik.__index = Liczebnik
 
 -- Kolumny: MIA, DOP, CEL, BIE_mos, BIE_nmos, NAR, MIE
@@ -379,18 +409,6 @@ end
 -- DICTIONARY MANAGER
 -- =====================================================
 
-Dictionary = Dictionary or {
-    data_url = "https://raw.githubusercontent.com/tjurczyk/arkadia-data/master/grammar_data.json",
-    data_file_path = getMudletHomeDir() .. "/grammar_data.json",
-    nouns = {},  -- Base nouns (Rzeczownik objects)
-    compounds = {},  -- Auto-generated compound nouns
-    adjectives = {},  -- Irregular adjectives
-    cache = {
-        noun_lookups = {},
-        adjective_forms = {}
-    }
-}
-
 -- Add a noun to the dictionary
 function Dictionary:add_noun(singular_forms, plural_forms, gender)
     gender = gender or Grammar.MESKI_OS
@@ -481,7 +499,6 @@ end
 -- PHRASE 
 -- =====================================================
 
-Phrase = Phrase or {}
 Phrase.__index = Phrase
 
 function Phrase:new()
@@ -536,10 +553,6 @@ end
 -- =====================================================
 -- PHRASE PARSER
 -- =====================================================
-
-PhraseParser = PhraseParser or {
-    dictionary = Dictionary
-}
 
 function PhraseParser:tokenize(phrase)
     return string.split(phrase, " ")

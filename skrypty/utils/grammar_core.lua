@@ -594,7 +594,8 @@ function PhraseParser:parse(phrase, case, number_hint)
         local entry = self.dictionary:find_noun(word, inner_case)
         if entry and entry.noun then
 			local prev = main_words[i-1]
-			if i == start_idx or self:looks_like_adjective(prev:lower(), inner_case) then
+			if (i == start_idx or self:looks_like_adjective(prev:lower(), inner_case))
+				and not self:is_adjective_of(word, main_words[i+1], inner_case) then
 				noun_idx = i
 				is_plural = self:form_number(entry.noun, word, inner_case)
 				if is_plural == nil and i > start_idx then
@@ -625,6 +626,23 @@ function PhraseParser:parse(phrase, case, number_hint)
     self:parse_post_part(post_words, result, inner_case)
 
     return result
+end
+
+-- forma rzeczownika bywa tez przymiotnikiem ("dziki" od "dzik" w "dziki troglodyta"):
+-- to przymiotnik, jesli nastepne slowo jest rzeczownikiem, z ktorym sie zgadza
+function PhraseParser:is_adjective_of(word, next_word, case)
+    if not next_word or not case then return false end
+    next_word = next_word:lower()
+    local entry = self.dictionary:find_noun(next_word)
+    if not entry then return false end
+    local gender = entry.noun.gender
+    for _, plural in ipairs({false, true}) do
+        if entry.noun:get_form(case, plural) == next_word then
+            local adj = AdjectiveRules:convert_to_base_form(word, case, gender, plural)
+            if adj:decline(case, gender, plural) == word then return true end
+        end
+    end
+    return false
 end
 
 -- czy przymiotnik 'word' stoi w l.mn. dla danego rodzaju i przypadku? nil = nie wiadomo
@@ -847,7 +865,8 @@ function Grammar:detect_gender_from_forms(forms, is_plural)
 				best_gender = gender
 			end
 		end
-		return best_gender
+		-- ponizej polowy zgodnych form pierwsze slowo nie jest przymiotnikiem ("dysk chaosu")
+		if best_score >= 3 then return best_gender end
 	end
 
     local bie = words[Grammar.BIE][start]
@@ -894,6 +913,7 @@ function PhraseParser:merge_plural(plural, existing)
 end
 
 -- wpis do grammar_data.json: [[l.poj.],[l.mn.],rodzaj] / [[l.poj.],rodzaj] / [[],[l.mn.],rodzaj]
+-- opcjonalnie na koncu {"blad_w_grze": {przypadek: poprawna forma}}, gdy gra zle odmienia l.poj.
 function PhraseParser:format_entry(singular, plural, gender)
     local function list(t)
         local q = {}
@@ -1038,6 +1058,10 @@ function PhraseParser:check_forms(forms)
     end
  
     local estimated_gender = Grammar:detect_gender_from_forms(forms, entry.is_plural)
+    -- w l.poj. meski osobowy i zywotny maja te same formy, nie da sie ich odroznic
+    if not entry.is_plural and estimated_gender == Grammar.MESKI_OS and odmiana.gender == Grammar.MESKI_NOS_ZYW then
+        estimated_gender = odmiana.gender
+    end
 
     -- fraza w l.mn. (np. z liczebnikiem): sprawdz czy slownik ma poprawna l.mn.
     if entry.is_plural and not odmiana:is_plurale_tantum() then

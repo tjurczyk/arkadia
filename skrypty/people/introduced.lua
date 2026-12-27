@@ -40,9 +40,9 @@ function scripts.people.introduced:process_introduced(matches)
     for k, name in pairs(people) do
         if not table.contains(self.introduced, name) then
             if selectString(name, 1) > -1 then
-                local command = [[send("zapamietaj imie ]].. name .. [[")]]
+                local cmd = [[send("zapamietaj imie ]].. name .. [[")]]
                 setUnderline(true)
-                setLink(command, command)
+                setLink(cmd, cmd)
                 resetFormat()
             end
         end

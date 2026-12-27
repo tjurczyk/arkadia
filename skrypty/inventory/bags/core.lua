@@ -78,14 +78,14 @@ function scripts.inv:_put_get_bag(operation, things, bag_type, bag_count)
     sendAll(unpack(commands))
 end
 
-function scripts.inv:decorate_command_with_proper_bag_forms(command)
+function scripts.inv:decorate_command_with_proper_bag_forms(cmd)
     -- Decorates the command with the proper bag forms. For example:
     -- "wez <biernik_other_bag_1> z <dopelniacz_money_bag_2>"
     -- will replace both macros with their proper forms.
     -- returns decorated string.
-    local replaced_command = command
+    local replaced_command = cmd
 
-    for bag_macro in string.gmatch(command, "<[^>]+>") do
+    for bag_macro in string.gmatch(cmd, "<[^>]+>") do
 
         local proper_bag_macro = string.sub(bag_macro, 2, -2)
         local elements = string.split(proper_bag_macro, "_")

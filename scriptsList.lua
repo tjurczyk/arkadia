@@ -168,6 +168,7 @@ return {
     "skrypty/utils/temp_color",
     "skrypty/utils/table",
     "skrypty/utils/language",
+    "skrypty/utils/grammar_core",
     "skrypty/utils/ard-utils",
     "skrypty/utils/ard_pretty_table",
     "skrypty/utils/downloader",

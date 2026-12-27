@@ -144,6 +144,11 @@ end
 -- ADJECTIVE DECLENSION RULES ENGINE
 -- =====================================================
 
+-- UWAGA: liczba mnoga przymiotnikow jest EKSPERYMENTALNA.
+-- Mianownik l.mn. meskoosobowy nie uwzglednia wymiany spolglosek
+-- ("dobry" -> "dobri" zamiast "dobrzy"), wiec odmiana takich fraz,
+-- np. "wysocy mezczyzni" albo "elfi gwardzisci", daje bledne formy.
+
 function AdjectiveRules:get_rules(adjective)
     local last_chars = adjective:sub(-2)
     if last_chars == "ki" or last_chars == "gi" then
